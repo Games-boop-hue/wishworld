@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://games-boop-hue.github.io/wishworld/sitemap.xml
