@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WishWorld - Personalized Greeting Cards</title>
-<meta name="description" content="Create personalized Christmas, New Year and special occasion greeting cards with WishWorld.">
+<title>WishWorld - Personalized Digital Greeting Cards</title>
+<meta name="description" content="Create beautiful personalized greeting cards for Christmas, New Year, birthdays and special occasions.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#101629;color:white}
-header{padding:20px 7%;background:#17213b;display:flex;justify-content:space-between;align-items:center}
+header{padding:20px 7%;background:#17213b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{font-size:26px;font-weight:bold;color:#f5cf78}
 nav a{color:white;text-decoration:none;margin-left:15px}
 .hero{text-align:center;padding:55px 15px;background:linear-gradient(135deg,#17213b,#49315d)}
@@ -26,18 +26,23 @@ h2{text-align:center;color:#f5d78e}
 .price{color:#f5d78e;font-size:21px;font-weight:bold}
 button{border:0;background:#edc56d;color:#171526;padding:12px 19px;border-radius:6px;font-weight:bold;cursor:pointer}
 #editor{display:none;background:#1b2945;border-radius:12px;padding:22px;margin-top:25px}
-input,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #64708a;border-radius:6px;font-size:16px}
-label{font-weight:bold}
-#preview{min-height:300px;border-radius:12px;padding:30px 18px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;white-space:pre-wrap;overflow-wrap:anywhere}
-#preview h2{font-size:32px;color:#fff}
-#preview .to{font-size:23px}
-#preview .message{font-size:18px;line-height:1.5;max-width:450px}
-#preview .from{font-size:17px;margin-top:25px}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #64708a;border-radius:6px;font-size:16px}
+label{font-weight:bold;display:block}
+#preview{min-height:380px;border-radius:12px;padding:25px 18px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+#preview h2{font-size:32px;color:white;margin:18px 0}
+#preview .to{font-size:23px;margin:8px}
+#preview .message{font-size:18px;line-height:1.5;max-width:450px;white-space:pre-wrap;overflow-wrap:anywhere}
+#preview .from{font-size:17px;margin-top:25px;overflow-wrap:anywhere}
+.photo-circle{width:105px;height:105px;border-radius:50%;object-fit:cover;border:4px solid #f5d78e;margin:10px auto}
+.photo-center{width:190px;height:145px;object-fit:cover;border:4px solid #f5d78e;border-radius:12px;margin:12px auto}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+#notice{color:#f5d78e}
 footer{text-align:center;padding:25px;color:#ccc;background:#17213b}
+@media(max-width:500px){.hero h1{font-size:30px}#preview h2{font-size:25px}}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">✨ WishWorld</div>
 <nav><a href="#cards">Cards</a><a href="#editor">Create</a></nav>
@@ -52,70 +57,89 @@ footer{text-align:center;padding:25px;color:#ccc;background:#17213b}
 <section id="cards">
 <h2>Choose Your Greeting Card</h2>
 <div class="cards">
+
 <div class="card">
 <div class="art christmas">🎄<br>Merry Christmas</div>
 <h3>Christmas Special</h3>
 <p class="price">$1.99</p>
 <button onclick="choose('Christmas Special')">Personalize Card</button>
 </div>
+
 <div class="card">
 <div class="art newyear">✨<br>Happy New Year 2027</div>
 <h3>New Year Celebration</h3>
 <p class="price">$2.99</p>
 <button onclick="choose('New Year Celebration')">Personalize Card</button>
 </div>
+
 <div class="card">
 <div class="art birthday">🎂<br>Happy Birthday</div>
 <h3>Birthday Wishes</h3>
 <p class="price">$1.99</p>
 <button onclick="choose('Birthday Wishes')">Personalize Card</button>
 </div>
+
 <div class="card">
 <div class="art premium">💝<br>Special Wishes</div>
 <h3>Premium Greeting</h3>
 <p class="price">$4.99</p>
 <button onclick="choose('Premium Greeting')">Personalize Card</button>
 </div>
+
 </div>
 </section>
 
 <section id="editor">
 <h2>Create Your Personal Card</h2>
+
 <label>Receiver's Name</label>
-<input id="receiver" placeholder="Enter receiver's name" oninput="updatePreview()">
+<input id="receiver" maxlength="45" placeholder="Enter receiver's name" oninput="updatePreview()">
 
 <label>Your Name (Sender)</label>
-<input id="sender" placeholder="Enter your name" oninput="updatePreview()">
+<input id="sender" maxlength="45" placeholder="Enter your name" oninput="updatePreview()">
 
 <label>Your Personal Message</label>
-<textarea id="message" rows="3" placeholder="Write your wishes..." oninput="updatePreview()"></textarea>
+<textarea id="message" rows="3" maxlength="400" placeholder="Write your wishes..." oninput="updatePreview()"></textarea>
+
+<label>Upload Your Photo</label>
+<input type="file" id="photoUpload" accept="image/*">
+
+<label>Choose Photo Style</label>
+<select id="photoStyle" onchange="updatePreview()">
+<option value="center">Large Center Photo</option>
+<option value="circle">Small Round Photo</option>
+</select>
 
 <h2>Live Card Preview</h2>
+
 <div id="preview" class="christmas">
 <div style="font-size:40px" id="emoji">🎄</div>
+<img id="previewPhoto" alt="Your uploaded photo" style="display:none">
 <h2 id="heading">Merry Christmas</h2>
 <div class="to" id="to">Dear Friend</div>
 <div class="message" id="words">Wishing you joy, love and happiness!</div>
 <div class="from" id="from">With love, Your Friend</div>
+<div style="margin-top:20px;color:#f5d78e">Made with WishWorld</div>
 </div>
 
 <div class="actions">
 <button onclick="downloadCard()">Download Card</button>
 <button onclick="shareCard()">Share Wishes</button>
 </div>
-<p id="notice" style="color:#f5d78e"></p>
+<p id="notice"></p>
 </section>
 
 <footer>© 2026 WishWorld | Digital Greetings for Everyone</footer>
 
 <script>
 let selected="Christmas Special";
+let photoData="";
 
 const themes={
-"Christmas Special":{heading:"Merry Christmas",emoji:"🎄",style:"christmas"},
-"New Year Celebration":{heading:"Happy New Year 2027",emoji:"✨",style:"newyear"},
-"Birthday Wishes":{heading:"Happy Birthday",emoji:"🎂",style:"birthday"},
-"Premium Greeting":{heading:"Special Wishes",emoji:"💝",style:"premium"}
+"Christmas Special":{heading:"Merry Christmas",emoji:"🎄",style:"christmas",colors:["#174b3a","#a52e42"]},
+"New Year Celebration":{heading:"Happy New Year 2027",emoji:"✨",style:"newyear",colors:["#101d45","#b58b36"]},
+"Birthday Wishes":{heading:"Happy Birthday",emoji:"🎂",style:"birthday",colors:["#693c76","#e68b9e"]},
+"Premium Greeting":{heading:"Special Wishes",emoji:"💝",style:"premium",colors:["#29213f","#bd944a"]}
 };
 
 function choose(name){
@@ -125,63 +149,163 @@ document.getElementById("editor").scrollIntoView({behavior:"smooth"});
 updatePreview();
 }
 
-function updatePreview(){
-let t=themes[selected];
-let receiver=document.getElementById("receiver").value.trim()||"Friend";
-let sender=document.getElementById("sender").value.trim()||"Your Friend";
-let message=document.getElementById("message").value.trim()||"Wishing you joy, love and happiness!";
+document.getElementById("photoUpload").addEventListener("change",function(){
+const file=this.files[0];
+if(!file)return;
 
-let preview=document.getElementById("preview");
+if(!file.type.startsWith("image/")){
+alert("Please select an image file.");
+this.value="";
+return;
+}
+if(file.size>5*1024*1024){
+alert("Please choose a photo smaller than 5 MB.");
+this.value="";
+return;
+}
+
+const reader=new FileReader();
+reader.onload=function(e){
+photoData=e.target.result;
+updatePreview();
+};
+reader.readAsDataURL(file);
+});
+
+function updatePreview(){
+const t=themes[selected];
+const receiver=document.getElementById("receiver").value.trim()||"Friend";
+const sender=document.getElementById("sender").value.trim()||"Your Friend";
+const message=document.getElementById("message").value.trim()||"Wishing you joy, love and happiness!";
+
+const preview=document.getElementById("preview");
 preview.className=t.style;
+
 document.getElementById("heading").textContent=t.heading;
 document.getElementById("emoji").textContent=t.emoji;
 document.getElementById("to").textContent="Dear "+receiver;
 document.getElementById("words").textContent=message;
 document.getElementById("from").textContent="With love, "+sender;
+
+const img=document.getElementById("previewPhoto");
+if(photoData){
+img.src=photoData;
+img.style.display="block";
+img.className=document.getElementById("photoStyle").value==="circle"?"photo-circle":"photo-center";
+}else{
+img.style.display="none";
+img.className="";
+}
 }
 
 function downloadCard(){
-let t=themes[selected];
-let receiver=document.getElementById("receiver").value.trim()||"Friend";
-let sender=document.getElementById("sender").value.trim()||"Your Friend";
-let message=document.getElementById("message").value.trim()||"Wishing you joy, love and happiness!";
-let colors={
-christmas:["#174b3a","#a52e42"],
-newyear:["#101d45","#b58b36"],
-birthday:["#693c76","#e68b9e"],
-premium:["#29213f","#bd944a"]
-}[t.style];
+const t=themes[selected];
+const receiver=document.getElementById("receiver").value.trim()||"Friend";
+const sender=document.getElementById("sender").value.trim()||"Your Friend";
+const message=document.getElementById("message").value.trim()||"Wishing you joy, love and happiness!";
+const style=document.getElementById("photoStyle").value;
 
-function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));}
-let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient></defs>
-<rect width="100%" height="100%" rx="28" fill="url(#bg)"/>
-<text x="450" y="155" font-size="75" text-anchor="middle">${t.emoji}</text>
-<text x="450" y="250" font-family="Arial" font-size="48" fill="white" text-anchor="middle">${esc(t.heading)}</text>
-<text x="450" y="325" font-family="Arial" font-size="32" fill="white" text-anchor="middle">Dear ${esc(receiver)}</text>
-<foreignObject x="100" y="355" width="700" height="120"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Arial;font-size:25px;color:white;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere">${esc(message)}</div></foreignObject>
-<text x="450" y="545" font-family="Arial" font-size="27" fill="white" text-anchor="middle">With love, ${esc(sender)}</text>
-<text x="450" y="610" font-family="Arial" font-size="20" fill="#f5d78e" text-anchor="middle">Made with WishWorld</text>
-</svg>`;
-let blob=new Blob([svg],{type:"image/svg+xml"});
-let url=URL.createObjectURL(blob);
-let a=document.createElement("a");
-a.href=url;
-a.download="WishWorld-Greeting-Card.svg";
+const canvas=document.createElement("canvas");
+canvas.width=1200;
+canvas.height=900;
+const ctx=canvas.getContext("2d");
+
+const gradient=ctx.createLinearGradient(0,0,1200,900);
+gradient.addColorStop(0,t.colors[0]);
+gradient.addColorStop(1,t.colors[1]);
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,1200,900);
+
+ctx.strokeStyle="#f5d78e";
+ctx.lineWidth=8;
+ctx.strokeRect(25,25,1150,850);
+
+function drawText(text,x,y,size,color="#ffffff"){
+ctx.fillStyle=color;
+ctx.font=`${size}px Arial`;
+ctx.textAlign="center";
+ctx.fillText(text,x,y);
+}
+
+drawText(t.emoji,600,125,85);
+
+function finish(){
+drawText(t.heading,600,235,58);
+drawText("Dear "+receiver,600,style==="circle"?510:580,39);
+
+ctx.fillStyle="#ffffff";
+ctx.font="32px Arial";
+ctx.textAlign="center";
+
+const words=message.split(/\s+/);
+let line="",lines=[],maxWidth=950;
+for(const word of words){
+const test=line?line+" "+word:word;
+if(ctx.measureText(test).width>maxWidth&&line){
+lines.push(line);
+line=word;
+}else{line=test;}
+}
+if(line)lines.push(line);
+const startY=(style==="circle"?560:630);
+lines.slice(0,4).forEach((l,i)=>drawText(l,600,startY+i*48,32));
+
+drawText("With love, "+sender,600,790,30);
+drawText("Made with WishWorld",600,845,22,"#f5d78e");
+
+const a=document.createElement("a");
+a.download="WishWorld-Greeting-Card.png";
+a.href=canvas.toDataURL("image/png");
 a.click();
-URL.revokeObjectURL(url);
-document.getElementById("notice").textContent="Your card has been downloaded!";
+document.getElementById("notice").textContent="Your greeting card has been downloaded!";
+}
+
+if(photoData){
+const img=new Image();
+img.onload=function(){
+ctx.save();
+if(style==="circle"){
+ctx.beginPath();
+ctx.arc(600,370,85,0,Math.PI*2);
+ctx.clip();
+ctx.drawImage(img,515,285,170,170);
+ctx.restore();
+ctx.strokeStyle="#f5d78e";
+ctx.lineWidth=7;
+ctx.beginPath();
+ctx.arc(600,370,85,0,Math.PI*2);
+ctx.stroke();
+}else{
+ctx.drawImage(img,425,290,350,220);
+ctx.strokeStyle="#f5d78e";
+ctx.lineWidth=7;
+ctx.strokeRect(425,290,350,220);
+}
+finish();
+};
+img.onerror=function(){
+document.getElementById("notice").textContent="Photo could not be loaded. Please select another photo.";
+};
+img.src=photoData;
+}else{
+finish();
+}
 }
 
 function shareCard(){
-let receiver=document.getElementById("receiver").value.trim()||"Friend";
-let sender=document.getElementById("sender").value.trim()||"Your Friend";
-let message=document.getElementById("message").value.trim()||"Wishing you joy, love and happiness!";
-let text="Dear "+receiver+", "+message+" With love, "+sender+" — Made with WishWorld.";
+const receiver=document.getElementById("receiver").value.trim()||"Friend";
+const sender=document.getElementById("sender").value.trim()||"Your Friend";
+const message=document.getElementById("message").value.trim()||"Wishing you joy, love and happiness!";
+
+const text="Dear "+receiver+", "+message+" With love, "+sender+" — Made with WishWorld.";
 if(navigator.share){
 navigator.share({title:"WishWorld Greeting",text:text}).catch(()=>{});
 }else if(navigator.clipboard){
-navigator.clipboard.writeText(text).then(()=>document.getElementById("notice").textContent="Greeting message copied. You can paste it in WhatsApp.");
+navigator.clipboard.writeText(text).then(()=>{
+document.getElementById("notice").textContent="Greeting message copied. Paste it into WhatsApp.";
+}).catch(()=>{
+document.getElementById("notice").textContent=text;
+});
 }else{
 document.getElementById("notice").textContent=text;
 }
