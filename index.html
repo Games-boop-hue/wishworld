@@ -17,7 +17,452 @@ header{padding:20px 6%;display:flex;justify-content:space-between;align-items:ce
 .logo span{color:#fff}
 header a{color:#fff;text-decoration:none}
 .hero{text-align:center;padding:55px 15px 35px;background:radial-gradient(ellipse at top,#38245e,#0d0b20 70%)}
+.hero h1{font-size:clamp(32px,6vw,55px);margin:0 0 15px}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Create beautiful personalized animated Christmas, New Year and birthday greeting cards. Add your photo, name and message.">
+<meta name="theme-color" content="#100d27">
+<title>WishWorld – Create Beautiful Animated Greeting Cards</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0b20;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18}
+.logo{font-size:27px;font-weight:900;color:#ffd875}
+.logo span{color:#fff}
+header a{color:#fff;text-decoration:none}
+.hero{text-align:center;padding:55px 15px 35px;background:radial-gradient(ellipse at top,#38245e,#0d0b20 70%)}
 .hero h1{font-size:clamp(32px,6vw,55px);margin:0 0 15px}
+.hero h1 span{color:#ffd875}
+.hero p{color:#d1cce2;line-height:1.7}
+.section{max-width:1150px;margin:auto;padding:30px 18px}
+.section h2{text-align:center;font-size:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card-option{background:#1b1735;border:1px solid #ffffff20;border-radius:17px;padding:22px;text-align:center;cursor:pointer;transition:.25s}
+.card-option:hover,.card-option.active{transform:translateY(-5px);border-color:#ffd875;box-shadow:0 8px 30px #0008}
+.card-option .emoji{font-size:48px}
+.card-option h3{margin:12px 0 7px}
+.price{color:#ffd875;font-weight:bold}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:#1b1735;border:1px solid #ffffff20;padding:24px;border-radius:18px}
+.panel h2{margin-top:0}
+label{display:block;margin:15px 0 7px;color:#e8e3f5;font-size:14px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #51476e;background:#100d27;color:white;border-radius:9px;font-size:15px}
+textarea{min-height:85px;resize:vertical}
+input[type=file]{padding:10px}
+small{color:#bdb5d3;line-height:1.6}
+button{border:0;border-radius:9px;padding:13px 18px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(110deg,#f8c85c,#fff0ae);color:#21162d}
+.secondary{background:#393052;color:#fff;border:1px solid #6a5a87}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.actions button{flex:1;min-width:130px}
+.preview-wrap{position:sticky;top:15px}
+.preview-title{text-align:center;color:#ffd875;font-weight:bold;margin-bottom:12px}
+#preview{position:relative;overflow:hidden;aspect-ratio:4/5;width:100%;max-width:440px;margin:auto;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;box-shadow:0 15px 45px #0009}
+#preview.christmas{background:radial-gradient(circle at 50% 20%,#318b68,#063c36 60%,#071e28);border:5px solid #e4c77d}
+#preview.newyear{background:radial-gradient(circle at 50% 30%,#6541a1,#17113d 65%,#080b20);border:5px solid #e4c77d}
+#preview.birthday{background:radial-gradient(circle at 50% 30%,#ff9bba,#9c3e9a 65%,#35134c);border:5px solid #ffe2a1}
+#preview.premium{background:radial-gradient(circle at 50% 30%,#8b713b,#27203d 65%,#100d20);border:5px solid #e5cc83}
+.preview-inner{position:relative;z-index:2;width:100%}
+.preview-deco{font-size:clamp(35px,7vw,65px);animation:float 3s ease-in-out infinite}
+#preview h2{font-family:Georgia,serif;font-size:clamp(30px,6vw,48px);margin:12px 0;color:#fff4cb;text-shadow:0 3px 12px #0007}
+#preview .recipient{font-family:Georgia,serif;font-size:clamp(24px,5vw,35px);color:#ffe18a;margin:10px 0;overflow-wrap:anywhere}
+#preview .message{font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#preview .sender{font-size:14px;margin-top:17px;color:#fff0c9}
+#preview img{max-width:75%;max-height:160px;object-fit:cover;border:4px solid #ffe5a0;border-radius:12px;margin:12px auto;display:none}
+#preview.round img{width:125px;height:125px;border-radius:50%}
+.sparkle{position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:37px 37px;animation:twinkle 3s linear infinite}
+.fall{position:absolute;top:-30px;left:10%;font-size:24px;animation:fall 6s linear infinite}
+.fall:nth-child(2){left:35%;animation-delay:1s}
+.fall:nth-child(3){left:65%;animation-delay:2s}
+.fall:nth-child(4){left:85%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes twinkle{50%{opacity:.2}}
+@keyframes fall{to{transform:translateY(520px) rotate(360deg)}}
+footer{text-align:center;padding:35px 15px;color:#aaa2c1;border-top:1px solid #ffffff18;margin-top:40px}
+.notice{margin-top:15px;color:#c9c1dd;font-size:13px;line-height:1.6}
+@media(max-width:750px){.builder{grid-template-columns:1fr}.preview-wrap{position:static}.hero{padding-top:38px}header{padding:17px 5%}}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">Wish<span>World</span> ✨</div>
+  <a href="#create">Create Your Card</a>
+</header>
+
+<section class="hero">
+  <h1>Make Every Wish <span>Magical</span></h1>
+  <p>Create beautiful personalized greeting cards with your own photo, name and message.<br>Make it special. Make it memorable.</p>
+</section>
+
+<section class="section" aria-labelledby="explore-greetings">
+  <h2 id="explore-greetings">Explore Our Greeting Cards</h2>
+  <p style="text-align:center;color:#d1cce2;line-height:1.7;">Create beautiful personalized greetings for special occasions.</p>
+  <div class="cards">
+    <div class="card-option">
+      <div class="emoji">🎄</div>
+      <h3>Christmas Greeting Cards</h3>
+      <p>Personalized Christmas wishes with your photo and message.</p>
+      <a href="./christmas.html" style="color:#ffd875;">Explore Christmas Cards →</a>
+    </div>
+    <div class="card-option">
+      <div class="emoji">🎆</div>
+      <h3>New Year 2027 Greeting Cards</h3>
+      <p>Welcome 2027 with personalized New Year greetings.</p>
+      <a href="./new-year-2027.html" style="color:#ffd875;">Explore New Year Cards →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Choose Your Greeting</h2>
+  <div class="cards">
+    <div class="card-option active" data-theme="christmas" onclick="chooseTheme('christmas')">
+      <div class="emoji">🎄</div><h3>Christmas Special</h3>
+      <div class="price">$1.99</div>
+    </div>
+    <div class="card-option" data-theme="newyear" onclick="chooseTheme('newyear')">
+      <div class="emoji">🎆</div><h3>New Year 2027</h3>
+      <div class="price">$2.99</div>
+    </div>
+    <div class="card-option" data-theme="birthday" onclick="chooseTheme('birthday')">
+      <div class="emoji">🎂</div><h3>Birthday Wishes</h3>
+      <div class="price">$1.99</div>
+    </div>
+    <div class="card-option" data-theme="premium" onclick="chooseTheme('premium')">
+      <div class="emoji">💝</div><h3>Premium Greeting</h3>
+      <div class="price">$4.99</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="create">
+  <div class="builder">
+    <div class="panel">
+      <h2>Personalize Your Card ✨</h2>
+
+      <label>Receiver's Name</label>
+      <input id="receiver" maxlength="35" placeholder="Enter receiver's name" oninput="updatePreview()">
+
+      <label>Your Name (Sender)</label>
+      <input id="sender" maxlength="35" placeholder="Enter your name" oninput="updatePreview()">
+
+      <label>Your Personal Message</label>
+      <textarea id="message" maxlength="250" placeholder="Write your heartfelt message..." oninput="updatePreview()"></textarea>
+
+      <label>Upload Your Photo (Optional)</label>
+      <input id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+      <small>Maximum photo size: 5 MB.</small>
+
+      <label>Photo Style</label>
+      <select id="photoStyle" onchange="updatePreview()">
+        <option value="large">Large Center Photo</option>
+        <option value="round">Small Round Photo</option>
+      </select>
+
+      <div class="actions">
+        <button class="primary" onclick="downloadGIF()">⬇ Download Animated GIF</button>
+        <button class="secondary" onclick="downloadPNG()">⬇ Download PNG</button>
+      </div>
+
+      <p class="notice" id="status">Your personalized card will appear in the preview. GIF creation may take a little time.</p>
+      <p class="notice">GIF download uses an external GIF library. An internet connection is required.</p>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="preview-title">✨ LIVE CARD PREVIEW ✨</div>
+      <div id="preview" class="christmas">
+        <div class="sparkle"></div>
+        <div class="fall">❄</div><div class="fall">✦</div>
+        <div class="fall">❄</div><div class="fall">✧</div>
+        <div class="preview-inner">
+          <div class="preview-deco" id="decoration">🎄</div>
+          <h2 id="heading">Merry Christmas</h2>
+          <div class="recipient" id="previewReceiver">Your Name</div>
+          <img id="previewPhoto" alt="Your uploaded photo">
+          <div class="message" id="previewMessage">May your Christmas be filled with love, joy and beautiful memories.</div>
+          <div class="sender" id="previewSender">With love ❤️</div>
+          <div class="preview-deco" id="decorationBottom">🎁 ✨ 🎄</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">WishWorld ✨</div>
+  <p>Make every moment memorable.</p>
+  <small>© 2026 WishWorld. All rights reserved.</small>
+</footer>
+
+<script>
+let currentTheme = "christmas";
+let uploadedImage = null;
+let selectedPrice = "1.99";
+
+const themes = {
+  christmas: {
+    title:"Merry Christmas", emoji:"🎄", bottom:"🎁 ✨ 🎄",
+    message:"May your Christmas be filled with love, joy and beautiful memories.",
+    price:"1.99"
+  },
+  newyear: {
+    title:"Happy New Year 2027", emoji:"🎆", bottom:"✨ 🎇 🥂",
+    message:"May the New Year bring happiness, success and endless new possibilities!",
+    price:"2.99"
+  },
+  birthday: {
+    title:"Happy Birthday!", emoji:"🎂", bottom:"🎈 🎉 🎁",
+    message:"Wishing you a wonderful birthday filled with laughter, love and happiness!",
+    price:"1.99"
+  },
+  premium: {
+    title:"A Special Greeting", emoji:"💝", bottom:"✨ 💖 ✨",
+    message:"Sending you warm wishes, happiness and countless beautiful moments.",
+    price:"4.99"
+  }
+};
+
+function chooseTheme(theme) {
+  currentTheme = theme;
+  selectedPrice = themes[theme].price;
+  document.querySelectorAll(".card-option").forEach(card => {
+    card.classList.toggle("active", card.dataset.theme === theme);
+  });
+  updatePreview();
+  document.getElementById("create").scrollIntoView({behavior:"smooth"});
+}
+
+function updatePreview() {
+  const t = themes[currentTheme];
+  const preview = document.getElementById("preview");
+  preview.className = currentTheme;
+  if (document.getElementById("photoStyle").value === "round") preview.classList.add("round");
+
+  document.getElementById("heading").textContent = t.title;
+  document.getElementById("decoration").textContent = t.emoji;
+  document.getElementById("decorationBottom").textContent = t.bottom;
+
+  document.getElementById("previewReceiver").textContent =
+    document.getElementById("receiver").value.trim() || "Your Name";
+
+  document.getElementById("previewSender").textContent =
+    "With love ❤️ " + document.getElementById("sender").value.trim();
+
+  document.getElementById("previewMessage").textContent =
+    document.getElementById("message").value.trim() || t.message;
+
+  const img = document.getElementById("previewPhoto");
+  if (uploadedImage) {
+    img.src = uploadedImage;
+    img.style.display = "block";
+  } else {
+    img.style.display = "none";
+  }
+}
+
+document.getElementById("photo").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Please select a photo smaller than 5 MB.");
+    this.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(event) {
+    uploadedImage = event.target.result;
+    updatePreview();
+  };
+  reader.readAsDataURL(file);
+});
+
+function drawCard(ctx, frame, photo) {
+  const w = 600, h = 750;
+  const t = themes[currentTheme];
+
+  const backgrounds = {
+    christmas:["#318b68","#063c36","#071e28"],
+    newyear:["#6541a1","#17113d","#080b20"],
+    birthday:["#ff9bba","#9c3e9a","#35134c"],
+    premium:["#8b713b","#27203d","#100d20"]
+  };
+  const colors = backgrounds[currentTheme];
+  const grad = ctx.createLinearGradient(0,0,w,h);
+  grad.addColorStop(0,colors[0]);
+  grad.addColorStop(.6,colors[1]);
+  grad.addColorStop(1,colors[2]);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,w,h);
+
+  ctx.strokeStyle = "#e5cc83";
+  ctx.lineWidth = 12;
+  ctx.strokeRect(12,12,w-24,h-24);
+
+  // Animated stars / confetti / snow
+  for(let i=0;i<65;i++){
+    let x = (i*83 + frame* (currentTheme==="birthday"?3:1.4)) % w;
+    let y = (i*137 + frame* (currentTheme==="christmas"?5:2)) % h;
+    ctx.globalAlpha = .25 + .6*((i%4)/4);
+    ctx.fillStyle = i%2 ? "#fff2bd" : "#ffffff";
+    ctx.beginPath();
+    if(currentTheme==="christmas"){
+      ctx.arc(x,y,2+(i%3),0,Math.PI*2);
+    } else {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(frame*.08+i);
+      ctx.fillRect(-3,-3,7,7);
+      ctx.restore();
+    }
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // Main decoration
+  ctx.textAlign = "center";
+  ctx.font = "85px Arial";
+  ctx.fillText(t.emoji,300,145 + Math.sin(frame*.2)*10);
+
+  ctx.shadowColor = "#00000088";
+  ctx.shadowBlur = 12;
+  ctx.fillStyle = "#fff1c5";
+  ctx.font = "bold 48px Georgia";
+  ctx.fillText(t.title,300,235);
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle = "#ffe18a";
+  ctx.font = "bold 42px Georgia";
+  const receiver = document.getElementById("receiver").value.trim() || "Your Name";
+  ctx.fillText(receiver.slice(0,28),300,305);
+
+  let imageY = 335;
+  if(photo && photo.complete && photo.naturalWidth) {
+    const style = document.getElementById("photoStyle").value;
+    const size = style==="round" ? 115 : 160;
+    ctx.save();
+    ctx.beginPath();
+    if(style==="round") ctx.arc(300,imageY+size/2,size/2,0,Math.PI*2);
+    else ctx.roundRect(300-size/2,imageY,size,size*.72,14);
+    ctx.clip();
+    let ratio = Math.max(size/photo.width, (style==="round"?size:size*.72)/photo.height);
+    let dw=photo.width*ratio, dh=photo.height*ratio;
+    ctx.drawImage(photo,300-dw/2,imageY+(style==="round"?0:0)+(size*.72-dh)/2,dw,dh);
+    ctx.restore();
+    ctx.strokeStyle="#ffe5a0";
+    ctx.lineWidth=7;
+    ctx.beginPath();
+    if(style==="round") ctx.arc(300,imageY+size/2,size/2,0,Math.PI*2);
+    else ctx.roundRect(300-size/2,imageY,size,size*.72,14);
+    ctx.stroke();
+    imageY += style==="round" ? 140 : 185;
+  }
+
+  const msg = document.getElementById("message").value.trim() || t.message;
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "23px Arial";
+  const words = msg.split(/\s+/);
+  let line="", lines=[];
+  words.forEach(word=>{
+    const test=line ? line+" "+word : word;
+    if(ctx.measureText(test).width>480 && line){lines.push(line);line=word;}
+    else line=test;
+  });
+  if(line) lines.push(line);
+  lines.slice(0,4).forEach((l,i)=>ctx.fillText(l,300,imageY+35+i*34));
+
+  const sender = document.getElementById("sender").value.trim();
+  ctx.fillStyle="#fff0c9";
+  ctx.font="20px Arial";
+  ctx.fillText("With love ❤️ "+sender,300,690);
+
+  ctx.font="48px Arial";
+  ctx.fillText(t.bottom,300,625);
+}
+
+function loadPhoto() {
+  return new Promise(resolve=>{
+    if(!uploadedImage){resolve(null);return;}
+    const img=new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=()=>resolve(null);
+    img.src=uploadedImage;
+  });
+}
+
+async function downloadPNG() {
+  const photo=await loadPhoto();
+  const canvas=document.createElement("canvas");
+  canvas.width=600;canvas.height=750;
+  drawCard(canvas.getContext("2d"),0,photo);
+  const link=document.createElement("a");
+  link.download="WishWorld-"+currentTheme+".png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+}
+
+async function downloadGIF() {
+  if(typeof GIF==="undefined"){
+    alert("GIF library could not load. Please check your internet connection and try again.");
+    return;
+  }
+  const status=document.getElementById("status");
+  status.textContent="Creating your animated greeting card... Please wait.";
+
+  try{
+    const photo=await loadPhoto();
+    const canvas=document.createElement("canvas");
+    canvas.width=600;canvas.height=750;
+    const ctx=canvas.getContext("2d");
+
+    const gif=new GIF({
+      workers:2,
+      quality:10,
+      width:600,
+      height:750,
+      workerScript:"./gif.worker.js"
+    });
+
+    for(let frame=0;frame<24;frame++){
+      drawCard(ctx,frame,photo);
+      gif.addFrame(ctx,{copy:true,delay:100});
+    }
+
+    gif.on("progress",p=>{
+      status.textContent="Creating animated GIF: "+Math.round(p*100)+"%";
+    });
+
+    gif.on("finished",blob=>{
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="WishWorld-"+currentTheme+"-Animated.gif";
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),10000);
+      status.textContent="Your animated greeting card is ready! ✨";
+    });
+
+    gif.on("abort",()=>{
+      status.textContent="GIF creation was stopped. Please try again.";
+    });
+
+    gif.render();
+  }catch(error){
+    console.error(error);
+    status.textContent="GIF could not be created. Please try again or download PNG.";
+    alert("GIF creation failed. Please check your internet connection and try again.");
+  }
+}
+
+updatePreview();
+</script>
+</body>
+</html>
 .hero h1 span{color:#ffd875}
 .hero p{color:#d1cce2;line-height:1.7}
 .section{max-width:1150px;margin:auto;padding:30px 18px}
